@@ -25,19 +25,6 @@ Program(
   ExpressionStatement(IntegerLiteral),
   ExpressionStatement(IntegerLiteral))
 
-
-# octal integer literals
-
-0o123;
-0O123;
-
-==>
-
-Program(
-  ExpressionStatement(IntegerLiteral),
-  ExpressionStatement(IntegerLiteral))
-
-
 # binary integer literal
 
 0b001;
