@@ -696,7 +696,7 @@ commaSepTrailing<expr> { (expr ("," expr?)*)? }
     "'" (![\\'\n] | "\\" ("'" | "\\" | ![\n\\']+)) "'"
   }
   StringLiteral[isolate] {
-    "\"" (![\\"\n] | "\\" (![\n] | "\n"))* "\""
+    "\"" (![\\"\n] | "\\" ![\n])* "\""
   }
   textBlockStart {
     '"""' $[ \t]* "\n"
