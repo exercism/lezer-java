@@ -1,3 +1,15 @@
+## 1.1.4 (2026-09-08)
+
+### Bug fixes
+
+Disallow escaped newlines in string literals.
+
+Remove incorrectly supported `0o` octal literals.
+
+Correct the precedence of the `%` operator.
+
+Fix the relative precedence of the `|` and `^` operators.
+
 ## 1.1.3 (2024-10-05)
 
 ### Bug fixes
