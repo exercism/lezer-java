@@ -625,7 +625,7 @@ ReceiverParameter {
 }
 
 SpreadParameter {
-  Modifiers? unannotatedType "..." VariableDeclarator
+  Modifiers? unannotatedType annotation* "..." VariableDeclarator
 }
 
 Throws {
