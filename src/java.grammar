@@ -392,7 +392,10 @@ PackageDeclaration {
 }
 
 ImportDeclaration {
-  kw<"import"> kw<"static">? name ("." Asterisk)? ";"
+  kw<"import"> (
+    ckw<"module"> name |
+    kw<"static">? name ("." Asterisk)?
+  ) ";"
 }
 
 EnumDeclaration {
