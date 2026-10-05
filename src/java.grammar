@@ -360,6 +360,7 @@ declaration {
   PackageDeclaration |
   ImportDeclaration |
   ClassDeclaration |
+  RecordDeclaration |
   InterfaceDeclaration |
   AnnotationTypeDeclaration |
   EnumDeclaration
@@ -465,6 +466,7 @@ classBodyDeclaration {
   FieldDeclaration |
   MethodDeclaration |
   ClassDeclaration |
+  RecordDeclaration |
   InterfaceDeclaration |
   AnnotationTypeDeclaration |
   EnumDeclaration |
@@ -507,6 +509,34 @@ FieldDeclaration {
   Modifiers? unannotatedType commaSep1<VariableDeclarator> ";"
 }
 
+RecordDeclaration {
+  Modifiers? ckw<"record"> Definition TypeParameters? RecordHeader SuperInterfaces? RecordBody
+}
+
+RecordHeader {
+  "(" commaSep<RecordComponent> ")"
+}
+
+RecordComponent {
+  Modifiers? unannotatedType (
+    annotation* "..." Definition |
+    variableDeclaratorId
+  )
+}
+
+RecordBody {
+  "{" recordBodyDeclaration* "}"
+}
+
+recordBodyDeclaration {
+  CompactConstructorDeclaration |
+  classBodyDeclaration
+}
+
+CompactConstructorDeclaration {
+  Modifiers? Definition Block
+}
+
 AnnotationTypeDeclaration {
   Modifiers? "@interface" Identifier AnnotationTypeBody
 }
@@ -516,6 +546,7 @@ AnnotationTypeBody {
     AnnotationTypeElementDeclaration |
     ConstantDeclaration |
     ClassDeclaration |
+    RecordDeclaration |
     InterfaceDeclaration |
     AnnotationTypeDeclaration
   )* "}"
@@ -543,6 +574,7 @@ InterfaceBody {
     EnumDeclaration |
     MethodDeclaration |
     ClassDeclaration |
+    RecordDeclaration |
     InterfaceDeclaration |
     AnnotationTypeDeclaration |
     ";"
