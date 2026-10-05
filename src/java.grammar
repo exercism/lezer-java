@@ -139,7 +139,7 @@ baseExpression {
 }
 
 ArrayCreationExpression {
-  kw<"new"> simpleType
+  kw<"new"> annotation* simpleType
   Dimension { annotation* !array "[" expression? "]" }+
   ArrayInitializer?
 }
@@ -158,7 +158,7 @@ ObjectCreationExpression {
 }
 
 unqualifiedObjectCreationExpression {
-  kw<"new"> TypeArguments? simpleType !new ArgumentList ClassBody?
+  kw<"new"> TypeArguments? annotation* simpleType !new ArgumentList ClassBody?
 }
 
 FieldAccess {
