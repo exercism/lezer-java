@@ -230,12 +230,16 @@ SwitchStatement {
 }
 
 SwitchBlock {
-  "{" (SwitchLabel | statement)* "}"
+  "{" (SwitchRule | SwitchLabel ":" | statement)* "}"
 }
 
 SwitchLabel {
-  kw<"case"> expression ":" |
-  kw<"default"> ":"
+  kw<"case"> commaSep1<expression> |
+  kw<"default">
+}
+
+SwitchRule {
+  SwitchLabel "->" (ExpressionStatement | ThrowStatement | Block)
 }
 
 DoStatement {
