@@ -699,7 +699,7 @@ commaSepTrailing<expr> { (expr ("," expr?)*)? }
     "\"" (![\\"\n] | "\\" ![\n])* "\""
   }
   textBlockStart {
-    '"""' $[ \t]* "\n"
+    '"""' $[ \t]* ("\r\n" | "\r" | "\n")
   }
   @precedence { textBlockStart, StringLiteral }
   textBlockContent { "\n" | !["\n] textBlockContent? | '"' textBlockQuote }
