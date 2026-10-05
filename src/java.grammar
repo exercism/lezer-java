@@ -411,7 +411,7 @@ EnumConstant {
 }
 
 ClassDeclaration {
-  Modifiers? kw<"class"> Definition TypeParameters? Superclass? SuperInterfaces? ClassBody
+  Modifiers? kw<"class"> Definition TypeParameters? Superclass? SuperInterfaces? Permits? ClassBody
 }
 
 Modifiers {
@@ -421,7 +421,12 @@ Modifiers {
 
 modifier {
   kw<"public"> | kw<"protected"> | kw<"private"> | kw<"abstract"> | kw<"static"> | kw<"final"> | kw<"strictfp"> |
-  kw<"default"> | kw<"synchronized"> | kw<"native"> | kw<"transient"> | kw<"volatile">
+  kw<"default"> | kw<"synchronized"> | kw<"native"> | kw<"transient"> | kw<"volatile"> |
+  ckw<"sealed"> | nonSealedModifier
+}
+
+nonSealedModifier {
+  ckw<"non"> "-" ckw<"sealed">
 }
 
 TypeParameters {
@@ -442,6 +447,10 @@ Superclass {
 
 SuperInterfaces {
   kw<"implements"> InterfaceTypeList
+}
+
+Permits {
+  ckw<"permits"> InterfaceTypeList
 }
 
 InterfaceTypeList {
@@ -521,7 +530,7 @@ defaultValue {
 }
 
 InterfaceDeclaration {
-  Modifiers? kw<"interface"> Definition TypeParameters? ExtendsInterfaces? InterfaceBody
+  Modifiers? kw<"interface"> Definition TypeParameters? ExtendsInterfaces? Permits? InterfaceBody
 }
 
 ExtendsInterfaces {
