@@ -496,7 +496,7 @@ constructorDeclarator {
 }
 
 ConstructorBody {
-  "{" ExplicitConstructorInvocation? statement* "}"
+  "{" statement* (ExplicitConstructorInvocation statement*)? "}"
 }
 
 ExplicitConstructorInvocation {
