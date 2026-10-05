@@ -80,7 +80,11 @@ BinaryExpression {
 }
 
 InstanceofExpression {
-  expression !relational kw<"instanceof"> type
+  expression !relational kw<"instanceof"> (TypePattern | type)
+}
+
+TypePattern {
+  Modifiers? unannotatedType Definition
 }
 
 LambdaExpression {
