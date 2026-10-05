@@ -298,7 +298,7 @@ CatchFormalParameter {
 }
 
 CatchType {
-  unannotatedType ("|" unannotatedType)*
+  unannotatedType ("|" annotation* unannotatedType)*
 }
 
 FinallyClause {
