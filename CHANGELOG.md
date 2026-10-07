@@ -1,3 +1,29 @@
+## 1.1.5 (2026-10-07)
+
+### Bug fixes
+
+Give relational operators a higher precedence than equality.
+
+Parse text blocks with CRLF and CR line terminators.
+
+Parse switch statement rules.
+
+Parse sealed class and interface declarations.
+
+Parse record declarations.
+
+Parse module import declarations.
+
+Parse type patterns after instanceof.
+
+Parse flexible constructor bodies.
+
+Give assignment operators the correct precedence.
+
+Parse annotated types after new.
+
+Parse annotated multi-catch alternatives.
+
 ## 1.1.4 (2026-09-08)
 
 ### Bug fixes
