@@ -756,3 +756,23 @@ Amélie + 橘子;
 ==>
 
 Program(ExpressionStatement(BinaryExpression(Identifier,ArithOp,Identifier)))
+
+# Switch Expression
+
+int numLetters = switch (day) {
+  case MONDAY:
+    yield 6;
+  default:
+    yield 0;
+};
+
+==>
+
+Program(LocalVariableDeclaration(PrimitiveType,VariableDeclarator(Definition,AssignOp,SwitchExpression(
+  switch,
+  ParenthesizedExpression(Identifier),
+  SwitchBlock(
+    SwitchLabel(case,Identifier),
+    YieldStatement(yield,IntegerLiteral),
+    SwitchLabel(default),
+    YieldStatement(yield,IntegerLiteral))))))

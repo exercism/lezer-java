@@ -21,6 +21,7 @@
   else @right
   scope @left
   typeArgs
+  statement
 }
 
 @top Program {
@@ -64,6 +65,7 @@ conditionalExpression {
   UpdateExpression |
   baseExpression |
   UnaryExpression |
+  SwitchExpression |
   CastExpression
 }
 
@@ -96,6 +98,10 @@ BinaryExpression {
 
 InstanceofExpression {
   expression !relational kw<"instanceof"> (TypePattern | type)
+}
+
+SwitchExpression {
+  kw<"switch"> ParenthesizedExpression SwitchBlock
 }
 
 TypePattern {
@@ -222,7 +228,8 @@ statement[@isGroup=Statement] {
   LocalVariableDeclaration |
   ThrowStatement |
   TryStatement |
-  TryWithResourcesStatement
+  TryWithResourcesStatement |
+  YieldStatement
 }
 
 Block {
@@ -245,7 +252,7 @@ AssertStatement {
 }
 
 SwitchStatement {
-  kw<"switch"> ParenthesizedExpression SwitchBlock
+  kw<"switch"> ParenthesizedExpression SwitchBlock !statement
 }
 
 SwitchBlock {
@@ -341,6 +348,10 @@ EnhancedForStatement {
     "(" Modifiers? unannotatedType variableDeclaratorId ":" expression ")"
   }
   statement
+}
+
+YieldStatement {
+  ckw<"yield"> expression ";"
 }
 
 annotation {

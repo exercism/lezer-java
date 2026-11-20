@@ -7,7 +7,7 @@ export const javaHighlighting = styleTags({
   "new super assert open to with void": t.keyword,
   "class interface extends implements enum var": t.definitionKeyword,
   "module package import": t.moduleKeyword,
-  "switch while for if else case default do break continue return try catch finally throw": t.controlKeyword,
+  "switch while for if else case default do break continue return try catch finally throw yield": t.controlKeyword,
   ["requires exports opens uses provides public private protected static transitive abstract final " +
    "strictfp synchronized native transient volatile throws"]: t.modifier,
   IntegerLiteral: t.integer,
