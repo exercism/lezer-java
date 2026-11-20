@@ -1,3 +1,11 @@
+## 1.2.0 (2026-11-20)
+
+### New features
+
+Support `switch` expressions.
+
+Support `yield` statements.
+
 ## 1.1.5 (2026-10-07)
 
 ### Bug fixes
