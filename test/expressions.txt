@@ -776,3 +776,11 @@ Program(LocalVariableDeclaration(PrimitiveType,VariableDeclarator(Definition,Ass
     YieldStatement(yield,IntegerLiteral),
     SwitchLabel(default),
     YieldStatement(yield,IntegerLiteral))))))
+
+# Class Literal
+
+String.class;
+
+==>
+
+Program(ExpressionStatement(ClassLiteral(TypeName,class)))

@@ -155,7 +155,7 @@ ParenthesizedExpression {
 }
 
 ClassLiteral {
-  unannotatedType "." kw<"class">
+  (TypeName | ScopedTypeName | GenericType) !scope "." kw<"class">
 }
 
 ObjectCreationExpression {
