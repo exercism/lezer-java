@@ -1,3 +1,9 @@
+## 1.2.1 (2026-11-25)
+
+### Bug fixes
+
+Fix parsing of class literals.
+
 ## 1.2.0 (2026-11-20)
 
 ### New features
