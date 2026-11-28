@@ -1,0 +1,43 @@
+# nested generic types
+
+Map<String, List<String>> groups;
+
+==>
+
+Program(
+  LocalVariableDeclaration(
+    GenericType(TypeName,
+      TypeArguments(TypeName,
+        GenericType(TypeName, TypeArguments(TypeName)))),
+    VariableDeclarator(Definition)))
+
+# three levels of nested generic types
+
+Map<A, Map<B, List<C>>> nested;
+
+==>
+
+Program(
+  LocalVariableDeclaration(
+    GenericType(TypeName,
+      TypeArguments(TypeName,
+        GenericType(TypeName,
+          TypeArguments(TypeName,
+            GenericType(TypeName, TypeArguments(TypeName)))))),
+    VariableDeclarator(Definition)))
+
+# shift operators
+
+x = a >> 2;
+y = a >>> 2;
+z = a > b;
+
+==>
+
+Program(
+  ExpressionStatement(AssignmentExpression(Identifier, AssignOp,
+    BinaryExpression(Identifier, BitOp, IntegerLiteral))),
+  ExpressionStatement(AssignmentExpression(Identifier, AssignOp,
+    BinaryExpression(Identifier, BitOp, IntegerLiteral))),
+  ExpressionStatement(AssignmentExpression(Identifier, AssignOp,
+    BinaryExpression(Identifier, CompareOp, Identifier))))
