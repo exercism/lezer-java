@@ -8,12 +8,12 @@ Our changes live on the `exercism` branch, which starts from upstream's
 
 The fork changes two things:
 
-- `>>` and `>>>` are read as two or three `>` tokens. Nested generic
+- The tokenizer reads `>>` and `>>>` as two or three `>` tokens. Nested generic
   types such as `Map<String, List<String>>` now parse. In 1.2.x the
   tokenizer read the closing `>>` as a shift operator.
-- The words used in module declarations (`requires`, `exports`,
-  `opens`, `uses`, `provides`, `to`, `with` and `transitive`) are
-  keywords only inside a module declaration. Elsewhere they can be
+- Inside a module declaration, the words `requires`, `exports`,
+  `opens`, `uses`, `provides`, `to`, `with` and `transitive` are
+  keywords. Elsewhere they can be
   names, as in `List<Domino> to`.
 
 To build and test it, run `npm install` and then `npm test`.
