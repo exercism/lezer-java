@@ -1,6 +1,6 @@
 {
   "name": "@exercism/lezer-java",
-  "version": "1.2.1",
+  "version": "1.0.0",
   "description": "lezer-based Java grammar, with fixes for Exercism",
   "main": "dist/index.cjs",
   "type": "module",
@@ -32,5 +32,18 @@
     "build-debug": "lezer-generator src/java.grammar --names -o src/parser && rollup -c",
     "prepare": "npm run build",
     "test": "mocha test/test-*.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/exercism/lezer-java#readme",
+  "bugs": {
+    "url": "https://github.com/exercism/lezer-java/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

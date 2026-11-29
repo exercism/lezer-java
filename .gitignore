@@ -2,4 +2,3 @@
 /src/parser.*
 .tern-*
 /dist
-package-lock.json

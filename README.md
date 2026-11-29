@@ -16,7 +16,23 @@ The fork changes two things:
   keywords. Elsewhere they can be
   names, as in `List<Domino> to`.
 
-To build and test it, run `npm install` and then `npm test`.
+## Install and use
+
+To install it, run:
+
+```
+npm install @exercism/lezer-java
+```
+
+The package exports a Lezer `parser`. To use it in CodeMirror, install `@exercism/codemirror-lang-java`, which wraps it. To parse code directly:
+
+```javascript
+import {parser} from "@exercism/lezer-java"
+
+const tree = parser.parse("class Main {}")
+```
+
+To build and test it from a checkout, run `npm install` and then `npm test`. The install builds the parser.
 
 ## @lezer/java
 
