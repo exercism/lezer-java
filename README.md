@@ -24,7 +24,7 @@ To install it, run:
 npm install @exercism/lezer-java
 ```
 
-The package exports a Lezer `parser`. To use it in CodeMirror, install `@exercism/codemirror-lang-java`, which wraps it. To parse code directly:
+The package exports a Lezer `parser`. To use the parser in CodeMirror, install `@exercism/codemirror-lang-java`, which wraps the parser. To parse code directly:
 
 ```javascript
 import {parser} from "@exercism/lezer-java"
@@ -32,7 +32,7 @@ import {parser} from "@exercism/lezer-java"
 const tree = parser.parse("class Main {}")
 ```
 
-To build and test it from a checkout, run `npm install` and then `npm test`. The install builds the parser.
+To build and test it from a checkout, run `npm install` (which also builds the parser), then `npm test`.
 
 ## @lezer/java
 
