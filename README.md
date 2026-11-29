@@ -1,22 +1,24 @@
-# @exercism/lezer-java
+# @lezer/java
 
-This is Exercism's fork of
-[@lezer/java](https://code.haverbeke.berlin/lezer/java). It is the
-grammar behind the Java editor on [exercism.org](https://exercism.org).
-Our changes live on the `exercism` branch, which starts from upstream's
-1.2.1 release. The `main` branch follows upstream.
+## Exercism's fork
+
+This is Exercism's fork of [@lezer/java](https://code.haverbeke.berlin/lezer/java).
+Exercism uses it, through `@exercism/codemirror-lang-java`, to parse the code in the Java editor on [exercism.org](https://exercism.org).
+It is published on npm as `@exercism/lezer-java`.
+Our changes are on the `exercism` branch, which starts from upstream's 1.2.1 release, and the `main` branch follows upstream.
+Below this section, the README is upstream's.
 
 The fork changes two things:
 
 - The tokenizer reads `>>` and `>>>` as two or three `>` tokens. Nested generic
-  types such as `Map<String, List<String>>` now parse. In 1.2.x the
-  tokenizer read the closing `>>` as a shift operator.
+  types such as `Map<String, List<String>>` parse. Upstream's tokenizer
+  reads the closing `>>` as a shift operator.
 - Inside a module declaration, the words `requires`, `exports`,
   `opens`, `uses`, `provides`, `to`, `with` and `transitive` are
   keywords. Elsewhere they can be
   names, as in `List<Domino> to`.
 
-## Install and use
+### Install and use
 
 To install it, run:
 
@@ -32,9 +34,16 @@ import {parser} from "@exercism/lezer-java"
 const tree = parser.parse("class Main {}")
 ```
 
+### Building and testing
+
 To build and test it from a checkout, run `npm install` (which also builds the parser), then `npm test`.
 
-## @lezer/java
+### Contributing
+
+Contributions to this fork follow the Exercism [Code of Conduct](https://exercism.org/docs/using/legal/code-of-conduct).
+Please read about how to [contribute to Exercism](https://exercism.org/docs/building).
+
+---
 
 This is a Java grammar for the
 [Lezer](https://lezer.codemirror.net/) parser system.
