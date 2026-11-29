@@ -1,3 +1,10 @@
+## 1.0.0
+
+This is Exercism's first release of the package, published as
+`@exercism/lezer-java`. It parses nested generics such as
+`Map<String, List<String>>`, and lets the module declaration words, such as `to`
+and `with`, be used as names.
+
 ## 1.2.1 (2026-11-25)
 
 ### Bug fixes
