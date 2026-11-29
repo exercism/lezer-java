@@ -1,7 +1,7 @@
 {
-  "name": "@lezer/java",
+  "name": "@exercism/lezer-java",
   "version": "1.2.1",
-  "description": "lezer-based Java grammar",
+  "description": "lezer-based Java grammar, with fixes for Exercism",
   "main": "dist/index.cjs",
   "type": "module",
   "exports": {
@@ -25,7 +25,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://code.haverbeke.berlin/lezer/java.git"
+    "url": "git+https://github.com/exercism/lezer-java.git"
   },
   "scripts": {
     "build": "lezer-generator src/java.grammar -o src/parser && rollup -c",

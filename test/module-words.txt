@@ -1,0 +1,29 @@
+# module directive words as variable names
+
+List<Domino> to = list;
+int with = 2, uses = 3;
+
+==>
+
+Program(
+  LocalVariableDeclaration(
+    GenericType(TypeName, TypeArguments(TypeName)),
+    VariableDeclarator(Definition, AssignOp, Identifier)),
+  LocalVariableDeclaration(
+    PrimitiveType,
+    VariableDeclarator(Definition, AssignOp, IntegerLiteral),
+    VariableDeclarator(Definition, AssignOp, IntegerLiteral)))
+
+# module directive words in expressions
+
+return to.isEmpty() || requires(exports, opens, provides, transitive);
+
+==>
+
+Program(
+  ReturnStatement(return,
+    BinaryExpression(
+      MethodInvocation(Identifier, MethodName(Identifier), ArgumentList),
+      LogicOp,
+      MethodInvocation(MethodName(Identifier),
+        ArgumentList(Identifier, Identifier, Identifier, Identifier)))))

@@ -93,7 +93,7 @@ BinaryExpression {
   expression !bitXor op<Bit, "^"> expression |
   expression !plus op<Arith, "+" | "-"> expression |
   expression !times times expression |
-  expression !shift (op<Bit, "<<" | ">>" ">"?>) expression
+  expression !shift (op<Bit, "<<"> | BitOp { ">" ">" ">"? }) expression
 }
 
 InstanceofExpression {
@@ -405,15 +405,15 @@ ModuleBody {
 }
 
 ModuleDirective {
-  (kw<"requires"> requiresModifier* name |
-   kw<"exports"> name kw<"to">? commaSep<name> |
-   kw<"opens"> name kw<"to">? commaSep<name> |
-   kw<"uses"> name | kw<"provides"> name kw<"with"> commaSep1<name>)
+  (ckw<"requires"> requiresModifier* name |
+   ckw<"exports"> name ckw<"to">? commaSep<name> |
+   ckw<"opens"> name ckw<"to">? commaSep<name> |
+   ckw<"uses"> name | ckw<"provides"> name ckw<"with"> commaSep1<name>)
   ";"
 }
 
 requiresModifier {
-  kw<"transitive"> |
+  ckw<"transitive"> |
   kw<"static">
 }
 
